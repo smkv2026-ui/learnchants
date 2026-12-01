@@ -13,8 +13,9 @@ import { db } from '@/lib/firebase';
 
 /** Firestore stores bytes in chunk documents (Spark plan has no Cloud Storage). */
 export const CHUNK_BYTES = 700_000;
-export const MAX_CHUNKS = 12;
-export const MAX_FIRESTORE_BYTES = CHUNK_BYTES * MAX_CHUNKS; // ~8.4 MB
+/** Teachers' files have no app limit; learner uploads are capped (abuse guard, matched in the rules). */
+export const LEARNER_MAX_CHUNKS = 72;
+export const LEARNER_MAX_BYTES = CHUNK_BYTES * LEARNER_MAX_CHUNKS; // ~50 MB
 
 export function chunkCountFor(size: number): number {
   return Math.max(1, Math.ceil(size / CHUNK_BYTES));
@@ -37,8 +38,8 @@ export async function putChunked(
   meta: MediaMeta,
   opts: { onProgress?: (f: number) => void; durationSec?: number | null } = {},
 ): Promise<string> {
-  if (blob.size > MAX_FIRESTORE_BYTES) {
-    throw new Error(`File is too large for built-in storage (max ${(MAX_FIRESTORE_BYTES / 1e6).toFixed(1)} MB). Connect Google Drive for larger files.`);
+  if (meta.learnerUid && blob.size > LEARNER_MAX_BYTES) {
+    throw new Error(`This recording is too large (max ${(LEARNER_MAX_BYTES / 1e6).toFixed(0)} MB). Please record a shorter take.`);
   }
   const ref = doc(collection(db, 'media'));
   const chunkCount = chunkCountFor(blob.size);

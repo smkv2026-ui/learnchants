@@ -12,7 +12,7 @@ export function DriveConnect({ compact }: { compact?: boolean }) {
   if (!driveConfigured()) {
     return (
       <p className="rounded-2xl bg-ink/5 p-3 text-sm text-muted">
-        Google Drive isn't configured for this site, so files are kept in the built-in storage (up to 8 MB each).
+        Google Drive isn't configured for this site, so files are kept in the built-in storage.
         To store larger videos in your own Drive, add a Google OAuth client id and API key (README → “Optional: Google Drive”).
       </p>
     );

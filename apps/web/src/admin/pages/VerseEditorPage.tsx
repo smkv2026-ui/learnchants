@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { collection, deleteDoc, doc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { errorMessage } from '@/lib/errors';
-import { MAX_FIRESTORE_BYTES, deleteMedia, deleteVerseMedia, storeMedia } from '@/lib/media';
+import { deleteMedia, deleteVerseMedia, storeMedia } from '@/lib/media';
 import { driveConfigured, driveConnected, useDrive } from '@/lib/media/drive';
 import { DriveConnect } from '../components/DriveConnect';
 import { recountVerses } from '@/lib/ops/content';
@@ -167,11 +167,11 @@ export default function VerseEditorPage() {
           <Card className="space-y-4 p-6">
             {driveConfigured() && <DriveConnect compact />}
             <h2 className="flex items-center gap-2 text-xl font-semibold"><Icon name="mic" className="text-primary" /> Audio</h2>
-            <MediaInput kind="audio" value={audio} onChange={setAudio} hasExisting={!!existing?.hasAudio} maxBytes={driveConnected() ? 200 * 1024 * 1024 : MAX_FIRESTORE_BYTES} />
+            <MediaInput kind="audio" value={audio} onChange={setAudio} hasExisting={!!existing?.hasAudio} />
           </Card>
           <Card className="space-y-4 p-6">
             <h2 className="flex items-center gap-2 text-xl font-semibold"><Icon name="video" className="text-primary" /> Video <span className="text-sm font-normal text-muted">(optional)</span></h2>
-            <MediaInput kind="video" value={video} onChange={setVideo} hasExisting={!!existing?.hasVideo} maxBytes={driveConnected() ? 1024 * 1024 * 1024 : MAX_FIRESTORE_BYTES} />
+            <MediaInput kind="video" value={video} onChange={setVideo} hasExisting={!!existing?.hasVideo} />
           </Card>
 
           {progress && <UploadProgress value={progress.value} label={progress.label} />}

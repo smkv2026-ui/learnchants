@@ -53,8 +53,8 @@ export function Recorder({ kind, rounds, hint, maxSeconds: maxSecondsProp, confi
   const tick = useRef<number>();
   const disposeAnalyser = useRef<() => void>();
   const preview = useRef<HTMLVideoElement>(null);
-  // Bitrates keep recordings within the 8 MB built-in storage limit (~3 MB/min video, ~0.5 MB/min audio).
-  const maxSeconds = maxSecondsProp ?? (kind === 'video' ? 150 : 600);
+  // Low bitrates keep recordings small (~2.6 MB/min video, ~0.5 MB/min audio), well within the 50 MB learner cap.
+  const maxSeconds = maxSecondsProp ?? (kind === 'video' ? 15 * 60 : 60 * 60);
 
   const cleanup = () => {
     window.clearInterval(tick.current);

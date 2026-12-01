@@ -44,7 +44,7 @@ export function StorageTab({ pid }: { pid: string }) {
       <Card className="space-y-4 p-5 sm:p-6">
         <h2 className="flex items-center gap-2 text-2xl font-semibold"><Icon name="drive" className="text-primary" /> Where files are stored</h2>
         <p className="text-sm text-muted">
-          Without Google Drive, audio, video and PDFs are kept in the app's built-in storage (Firestore, up to 8 MB per file).
+          Without Google Drive, audio, video and PDFs are kept in the app's built-in storage (Firestore).
           With Drive connected, new teacher uploads go to your Drive, mirroring the structure <code className="rounded bg-ink/10 px-1">Root / Playlist / Section / … / Verse / audio|video</code>,
           and reviewed learner recordings are archived to <code className="rounded bg-ink/10 px-1">Playlist / _Learners / Name_id</code>.
         </p>

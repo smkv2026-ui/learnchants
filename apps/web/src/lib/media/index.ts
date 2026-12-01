@@ -15,7 +15,7 @@ import {
   type Segment,
 } from './drive';
 
-export { MAX_FIRESTORE_BYTES } from './chunks';
+export { LEARNER_MAX_BYTES } from './chunks';
 export type { MediaMeta } from './chunks';
 
 export interface MediaDoc {

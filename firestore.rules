@@ -248,15 +248,15 @@ service cloud.firestore {
         || (signedIn() && m.get('learnerUid', null) == uid())
         || (m.purpose in ['verse_audio', 'verse_video', 'material'] && hasContentAccess(m.pid));
     }
-    // ~8.4 MB per file in the Firestore store: 12 chunks of <= 700 KB.
+    // Learner uploads: up to ~50 MB (72 chunks of <= 700 KB). Teachers' files have no size cap.
     function validLearnerMedia() {
       return data().purpose in ['submission', 'payment_screenshot']
         && data().learnerUid == uid()
         && data().uploaderUid == uid()
         && data().store == 'firestore'
         && data().status == 'uploading'
-        && data().chunkCount is int && data().chunkCount >= 1 && data().chunkCount <= 12
-        && data().size is int && data().size <= 12 * 700000
+        && data().chunkCount is int && data().chunkCount >= 1 && data().chunkCount <= 72
+        && data().size is int && data().size <= 72 * 700000
         && (data().purpose == 'payment_screenshot'
               ? data().mimeType.matches('image/.*')
               : data().mimeType.matches('(audio|video)/.*') && hasContentAccess(data().pid));

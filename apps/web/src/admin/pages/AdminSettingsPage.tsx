@@ -64,7 +64,7 @@ export default function AdminSettingsPage() {
         <Card className="space-y-5 p-5 sm:p-6">
           <h2 className="flex items-center gap-2 text-2xl font-semibold"><Icon name="drive" className="text-primary" /> Media storage</h2>
           <p className="text-sm text-muted">
-            Files are kept in the app's built-in storage (up to 8 MB each) on the free plan. Optionally connect your Google Drive
+            Files are kept in the app's built-in storage on the free plan (no per-file limit; the free plan has 1 GB in total). Optionally connect your Google Drive
             (permission <code>drive.file</code>: the app only sees files it creates or that you pick) to store teacher media and archive
             reviewed learner recordings there. Drive files are shared by link with learners who have access; the connection lasts for this browser session.
           </p>

@@ -11,7 +11,7 @@ Owner decision (Oct 2026): run on the free Spark plan and **give up teacher anon
 - **Hosting**: Firebase Hosting serves the PWA (`<project>.web.app`).
 - **Auth**: Firebase Authentication (email/password + Google). Roles come from `adminUsers/{uid}` records (`ADMIN`/`SUPER_ADMIN`, `status: active`), checked by the rules on every request. No custom claims.
 - **Database + backend**: Cloud Firestore. `firestore.rules` is the backend: it validates every trusted write (roles, invites, payments, grants, reviews, progress). Client operations live in `apps/web/src/lib/ops/*` (batches/transactions).
-- **Media storage**: built-in Firestore storage (`media/{id}` + `chunks/{n}`, ≤700 KB × 12 ≈ 8.4 MB per file). Optional Google Drive for teachers (browser session token via Google Identity Services, scope `drive.file`, files shared by link). No Cloud Storage (Spark can't create buckets).
+- **Media storage**: built-in Firestore storage (`media/{id}` + `chunks/{n}`, ≤700 KB each; no per-file cap for teachers, learner uploads ≤72 chunks ≈ 50 MB). Optional Google Drive for teachers (browser session token via Google Identity Services, scope `drive.file`, files shared by link). No Cloud Storage (Spark can't create buckets).
 - **Owner bootstrap**: `scripts/deploy.sh` writes the owner email into `firestore.rules`; a verified sign-in with it may create its own SUPER_ADMIN record once.
 - **Local dev**: Emulator Suite (Auth, Firestore, Hosting).
 
@@ -58,7 +58,7 @@ React 18 + TypeScript + Vite (build tooling only), `vite-plugin-pwa` (Workbox), 
 - Only admins create invites (single-use, expiring, optionally email-bound). Only SUPER_ADMIN removes admins; admins can't change Super Admins or themselves.
 
 ### 3. Media
-- Built-in storage limit ~8.4 MB per file; recordings use 64 kbps audio / 360p 350 kbps video. Drive (optional) mirrors `<Root>/<Playlist>/<Node>/…/<Verse>/{audio,video}` and archives learner recordings to `<Playlist>/_Learners/<Name>_<uid>/<Verse>/`.
+- Built-in storage: no per-file limit for teachers (Spark: 1 GiB total), learner uploads ≤ ~50 MB; recordings use 64 kbps audio / 360p 350 kbps video. Drive (optional) mirrors `<Root>/<Playlist>/<Node>/…/<Verse>/{audio,video}` and archives learner recordings to `<Playlist>/_Learners/<Name>_<uid>/<Verse>/`.
 - Media docs (and so chunks / Drive ids) are readable only by admins, the recording's learner, or learners with playlist access.
 
 ### 4. Monetisation

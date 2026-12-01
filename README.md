@@ -6,7 +6,7 @@ An installable, offline-capable Progressive Web App for learning Vedic and devot
 - **Learners** browse playlists, hear each verse **exactly 3 times**, chant it **once** in a recording, send it to their teacher, and watch their progress grow as verses are approved.
 - Playlists can be **free or paid via UPI** with manual approval.
 
-**This edition runs entirely on Firebase's free Spark plan**: Hosting, Authentication and Cloud Firestore only. There are no Cloud Functions and no Cloud Storage; the Firestore Security Rules are the backend. Media is stored in Firestore (chunked, up to ~8 MB per file), or optionally in the teacher's Google Drive. Teacher anonymity was given up to make this possible (see [Trade-offs](#5-free-plan-trade-offs)). The earlier Blaze-plan version with Python Cloud Functions is in git history (commit `f6dd783`).
+**This edition runs entirely on Firebase's free Spark plan**: Hosting, Authentication and Cloud Firestore only. There are no Cloud Functions and no Cloud Storage; the Firestore Security Rules are the backend. Media is stored in Firestore (chunked; no per-file limit for teachers, 50 MB for learner uploads), or optionally in the teacher's Google Drive. Teacher anonymity was given up to make this possible (see [Trade-offs](#5-free-plan-trade-offs)). The earlier Blaze-plan version with Python Cloud Functions is in git history (commit `f6dd783`).
 
 ```
 apps/web            React 18 + TypeScript + Vite PWA (learner app + lazy-loaded admin portal)
@@ -37,7 +37,7 @@ docs                BRD, build prompt, architecture
 Re-run `./scripts/deploy.sh …` after pulling updates.
 
 ### Google Drive (one click)
-By default files live in Firestore (up to ~8 MB each). To use your Drive instead, a teacher clicks **Connect Google Drive** (Admin → Settings, the verse editor, or a playlist's Storage tab) and approves "See and manage files created by this app". This reuses the Firebase Google sign-in; the only requirement is that the **Google Drive API** and **Google Picker API** are enabled (`deploy.sh` does this, or: `gcloud services enable drive.googleapis.com picker.googleapis.com --project <project-id>`).
+By default files live in Firestore (no per-file limit for teachers; the free plan has 1 GB in total). To use your Drive instead, a teacher clicks **Connect Google Drive** (Admin → Settings, the verse editor, or a playlist's Storage tab) and approves "See and manage files created by this app". This reuses the Firebase Google sign-in; the only requirement is that the **Google Drive API** and **Google Picker API** are enabled (`deploy.sh` does this, or: `gcloud services enable drive.googleapis.com picker.googleapis.com --project <project-id>`).
 
 New teacher uploads then go to `LearnChants/<Playlist>/<Section>/…/<Verse>/audio|video` in that teacher's Drive (shared by link so learners can stream them), and reviewed learner recordings are archived to `<Playlist>/_Learners/<Name>_<uid>/<Verse>/`. The connection lasts for the browser session (about an hour); click the button again when asked.
 
@@ -96,6 +96,6 @@ pnpm dev:emu                         # terminal 3: http://localhost:5173
 ## 7. Troubleshooting
 - *Hosting upload “retries exhausted”*: lower parallel uploads and re-run: `FIREBASE_HOSTING_UPLOAD_CONCURRENCY=2 firebase deploy --only hosting,firestore` (deploy.sh already uses 4).
 - *“You don’t have permission to do that”* when becoming admin: sign in with **Google** using exactly the email passed to `deploy.sh`.
-- *“File is too large for built-in storage”*: connect Google Drive (teachers) or record a shorter take.
+- *“This recording is too large”*: learner uploads are capped at 50 MB; record a shorter take. The free plan has 1 GB of storage in total, so large teacher videos are better kept in Google Drive.
 - *“The free daily quota has been reached”*: wait until the quota resets (midnight Pacific time) or upgrade to Blaze.
 - Microphone/camera need HTTPS (`*.web.app`) or `localhost`.

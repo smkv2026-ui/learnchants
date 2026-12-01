@@ -154,7 +154,7 @@ describe('media access', () => {
     await assertFails(setDoc(doc(db, 'media/new1/chunks/1'), { data: bytes(10) })); // immutable once ready
     await assertFails(updateDoc(doc(db, 'media/new1'), { pid: 'paid' }));
     // limits and impersonation
-    await assertFails(setDoc(doc(db, 'media/big'), { ...base, chunkCount: 13 }));
+    await assertFails(setDoc(doc(db, 'media/big'), { ...base, chunkCount: 73 }));
     await assertFails(setDoc(doc(db, 'media/new2'), { ...base, chunkCount: 1 }).then(() => setDoc(doc(db, 'media/new2/chunks/0'), { data: bytes(700_001) })));
     await assertFails(setDoc(doc(db, 'media/fake'), { ...base, learnerUid: 'learner2' }));
     await assertFails(setDoc(doc(db, 'media/verse'), { ...base, purpose: 'verse_audio' }));
