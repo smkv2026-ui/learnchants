@@ -34,7 +34,7 @@ docs                BRD, build prompt, architecture
 4. **Become Super Admin**: open `https://<project-id>.web.app/admin/login` and click **Sign in with Google** with that email. (Only a *verified* sign-in with that exact email can claim Super Admin; email/password accounts are not verified, so use Google.)
 5. Create playlists, sections and verses; invite other teachers from **Admins → Invite admin**.
 
-Re-run `./scripts/deploy.sh …` after pulling updates.
+To update the live site later: `./scripts/redeploy.sh <your-google-email>` (pulls, builds and deploys).
 
 ### Google Drive (one click)
 By default files live in Firestore (no per-file limit for teachers; the free plan has 1 GB in total). To use your Drive instead, a teacher clicks **Connect Google Drive** (Admin → Settings, the verse editor, or a playlist's Storage tab) and approves "See and manage files created by this app". This reuses the Firebase Google sign-in; the only requirement is that the **Google Drive API** and **Google Picker API** are enabled (`deploy.sh` does this, or: `gcloud services enable drive.googleapis.com picker.googleapis.com --project <project-id>`).
